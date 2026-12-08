@@ -5,34 +5,30 @@
 @inject CartState Basket
 
 
-<PageTitle>Cart</PageTitle>
+<PageTitle>Корзина — Coffee Здесь</PageTitle>
 
 
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-        <div class="container">
-            <a class="navbar-brand" href="/">Coffee<small>Здесь</small></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="oi oi-menu"></span> Меню
-            </button>
-            <div class="collapse navbar-collapse" id="ftco-nav">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item active"><a href="/" class="nav-link">Домой</a></li>
-                    <li class="nav-item cart"><a href="cart" class="nav-link">Корзина</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+<div class="coffee-page coffee-cart-page">
+    <nav class="navbar navbar-dark ftco_navbar ftco-navbar-light coffee-nav" aria-label="Основная навигация">
+          <div class="container">
+              <a class="navbar-brand" href="/">Coffee<small>Здесь</small></a>
+              <ul class="navbar-nav coffee-links">
+                  <li class="nav-item"><a href="/" class="nav-link">Меню</a></li>
+                  <li class="nav-item active"><a href="cart" class="nav-link" aria-current="page">Корзина (@Basket.TotalQuantity)</a></li>
+              </ul>
+          </div>
+      </nav>
     <!-- END nav -->
 
     <section class="home-slider owl-carousel">
 
         <div class="slider-item" style="background-image: url(images/bg_3.jpg);">
+            <div class="overlay"></div>
             <div class="container">
                 <div class="row slider-text justify-content-center align-items-center">
 
                     <div class="col-md-7 col-sm-12 text-center">
-                        <h1 class="mb-3 mt-5 bread">Корзина</h1>
+                        <h1 class="mb-2 bread">Корзина</h1>
                         <p class="breadcrumbs"><span class="mr-2"><a href="/">Главная</a></span> <span>Корзина</span></p>
                     </div>
 
@@ -41,76 +37,48 @@
         </div>
     </section>
 
-    <section class="ftco-section ftco-cart">
+    <section class="ftco-section coffee-cart">
         <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="cart-list">
-                        <table class="table">
-                            <thead class="thead-primary">
-                                <tr class="text-center">
-                                    <th>&nbsp;</th>
-                                    <th>&nbsp;</th>
-                                    <th>Продукт</th>
-                                    <th>Цена</th>
-                                    <th>Количество</th>
-                                    <th>Итого</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @if (Basket.Items.Count == 0)
-                                {
-                                    <tr><td colspan="6" class="text-center">Корзина пуста. <a href="/">Перейти в меню</a></td></tr>
-                                }
-                                @foreach (var item in Basket.Items)
-                                {
-                                    <tr class="text-center">
-                                        <td class="product-remove"><button type="button" class="btn btn-outline-primary" disabled="@saving" @onclick="() => Basket.Remove(item.Id)">×</button></td>
-                                        <td class="image-prod"><div class="img" style="background-image:url('@item.Image');"></div></td>
-                                        <td class="product-name">@item.Name</td>
-                                        <td class="price">@item.Price.ToString("0.00") р</td>
-                                        <td class="quantity">
-                                            <button type="button" class="btn btn-outline-primary" disabled="@saving" @onclick="() => Basket.Decrease(item.Id)">−</button>
-                                            @item.Quantity
-                                            <button type="button" class="btn btn-outline-primary" disabled="@saving" @onclick="() => Basket.Increase(item.Id)">+</button>
-                                        </td>
-                                        <td class="total">@((item.Price * item.Quantity).ToString("0.00")) р</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
+            <div class="row align-items-start">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <h2 class="coffee-section-title">Ваш заказ</h2>
+                    <div class="coffee-cart-items">
+                        @if (Basket.Items.Count == 0)
+                        {
+                            <p class="coffee-empty">Корзина пуста. <a href="/">Перейти в меню</a></p>
+                        }
+                        @foreach (var item in Basket.Items)
+                        {
+                            <div class="coffee-cart-item">
+                                <img class="coffee-cart-photo" src="@item.Image" alt="@item.Name" />
+                                <div class="coffee-cart-name">
+                                    <h3>@item.Name</h3>
+                                    <span>@item.Price.ToString("0.00") ₽ / шт.</span>
+                                </div>
+                                <div class="coffee-quantity">
+                                    <button type="button" class="btn coffee-button coffee-button-outline" aria-label="Уменьшить количество" disabled="@saving" @onclick="() => Basket.Decrease(item.Id)">−</button>
+                                    <span>@item.Quantity</span>
+                                    <button type="button" class="btn coffee-button coffee-button-outline" aria-label="Увеличить количество" disabled="@(saving || item.Quantity >= 99)" @onclick="() => Basket.Increase(item.Id)">+</button>
+                                </div>
+                                <strong class="coffee-line-total">@((item.Price * item.Quantity).ToString("0.00")) ₽</strong>
+                                <button type="button" class="btn coffee-button coffee-button-outline coffee-remove" aria-label="Удалить напиток" disabled="@saving" @onclick="() => Basket.Remove(item.Id)">×</button>
+                            </div>
+                        }
                     </div>
                 </div>
-            </div>
-
-
-            <div class="row justify-content-end">
-                <div class="col col-lg-3 col-md-6 mt-5 cart-wrap">
-                    <div class="cart-total mb-3">
-                        <h3>Стоимость заказа</h3>
-                        <p class="d-flex">
-                            <span>Итого</span>
-                            <span>@Basket.Total.ToString("0.00") р</span>
-                        </p>
-                        <p class="d-flex">
-                            <span>Доставка</span>
-                            <span>0р</span>
-                        </p>
-                        <p class="d-flex">
-                            <span>Скидка</span>
-                            <span>0р</span>
-                        </p>
-                        <hr>
-                        <p class="d-flex total-price">
-                            <span>Итоговая цена</span>
-                            <span>@Basket.Total.ToString("0.00") р</span>
-                        </p>
+                <div class="col-lg-4">
+                    <div class="coffee-summary">
+                        <h2 class="coffee-section-title">Стоимость заказа</h2>
+                        <p><span>Количество напитков</span><span>@Basket.TotalQuantity</span></p>
+                        <p><span>Доставка</span><span>0 ₽</span></p>
+                        <p><span>Скидка</span><span>0 ₽</span></p>
+                        <p class="coffee-summary-total"><strong>Итого</strong><strong>@Basket.Total.ToString("0.00") ₽</strong></p>
+                        <button type="button" class="btn coffee-button coffee-checkout" disabled="@(saving || Basket.Items.Count == 0)" @onclick="CheckoutAsync">@(saving ? "Сохранение…" : "Оформить заказ")</button>
+                        @if (message is not null)
+                        {
+                            <p role="status" class="coffee-order-message">@message</p>
+                        }
                     </div>
-                    <p class="text-center"><button type="button" class="btn btn-primary py-3 px-4" disabled="@(saving || Basket.Items.Count == 0)" @onclick="CheckoutAsync">Оформить</button></p>
-                    @if (message is not null)
-                    {
-                        <p role="status" class="text-center">@message</p>
-                    }
                 </div>
             </div>
         </div>
@@ -188,7 +156,7 @@
     </footer>
 
 
-</body>
+</div>
 
 @code {
     private bool saving;

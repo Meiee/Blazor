@@ -6,21 +6,15 @@
 
 
   
-  <div class="coffee-home">
+  <div class="coffee-page coffee-home">
 
-      <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
-
+      <nav class="navbar navbar-dark ftco_navbar ftco-navbar-light coffee-nav" aria-label="Основная навигация">
           <div class="container">
               <a class="navbar-brand" href="/">Coffee<small>Здесь</small></a>
-              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-                  <span class="oi oi-menu"></span> Меню
-              </button>
-              <div class="collapse navbar-collapse" id="ftco-nav">
-                  <ul class="navbar-nav ml-auto">
-                      <li class="nav-item active"><a href="/" class="nav-link">Меню</a></li>
-                    <li class="nav-item cart"><a href="cart" class="nav-link">Корзина (@Basket.TotalQuantity)</a></li>
-                  </ul>
-              </div>
+              <ul class="navbar-nav coffee-links">
+                  <li class="nav-item active"><a href="/" class="nav-link" aria-current="page">Меню</a></li>
+                  <li class="nav-item"><a href="cart" class="nav-link">Корзина (@Basket.TotalQuantity)</a></li>
+              </ul>
           </div>
       </nav>
       <!-- END nav -->
@@ -32,7 +26,7 @@
               <div class="container">
                   <div class="row slider-text justify-content-center align-items-center">
                    <div class="col-md-7 col-sm-12 text-center">
-                        <h1 class="mb-3 mt-5 bread">Меню</h1>
+                        <h1 class="mb-2 bread">Меню</h1>
                         <p class="breadcrumbs"><span class="mr-2"><a href="cart">Корзина</a></span> <span>Главная</span></p>
                     </div>
 
@@ -50,13 +44,13 @@
                 @foreach (var coffee in Coffees)
                 {
 
-                    <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="col-12 col-sm-6 col-lg-3 mb-3">
                         <div class="menu-entry">
-                            <a href="#" class="img" style="background-image: url(@coffee.Image);"></a>
+                            <img class="coffee-photo" src="@coffee.Image" alt="@coffee.Name" />
                             <div class="text text-center pt-3">
-                                <h3><a href="#">@coffee.Name</a></h3>
-                                <p class="price"><span>@coffee.Price р</span></p>
-                                <button class="btn btn-primary btn-outline-primary" @onclick="() => Basket.Add(coffee)">Добавить в корзину</button>
+                                <h3>@coffee.Name</h3>
+                                <p class="price"><span>@coffee.Price.ToString("0.00") ₽</span></p>
+                                <button type="button" class="btn coffee-button coffee-button-outline" @onclick="() => Basket.Add(coffee)">Добавить в корзину</button>
                             </div>
                         </div>
                     </div>
@@ -65,7 +59,7 @@
             }
             else
             {
-                <div>Загрузка меню…</div>
+                <p class="coffee-empty">Загрузка меню…</p>
             }
         </div>
         </div>

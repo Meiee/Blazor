@@ -65,51 +65,271 @@ a, .btn-link {
     }
 
 
-/* Главная страница кофейни: компактное меню без лишних отступов. */
-article.content:has(> .coffee-home) {
+/* Единое оформление меню и корзины. Исходный style.css не изменяется. */
+article.content:has(> .coffee-page) {
     padding: 0 !important;
 }
 
-.coffee-home {
+main:has(> article > .coffee-page) {
+    min-width: 0;
+}
+
+.coffee-page {
+    --coffee-bg: #151211;
+    --coffee-card: #211c19;
+    --coffee-accent: #c49b63;
+    --coffee-text: #e8d8c4;
+    --coffee-muted: #b8aa99;
+    --coffee-border: #47382b;
+    width: 100%;
+    min-height: 100vh;
     position: relative;
-    width: 100%;
+    color: var(--coffee-text);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Уменьшаем высоту баннера, сохраняя исходный фон. */
-.coffee-home .home-slider,
-.coffee-home .home-slider .slider-item,
-.coffee-home .home-slider .slider-text {
-    height: clamp(280px, 38vw, 420px);
+.coffee-page h1, .coffee-page h2, .coffee-page h3,
+.coffee-page .navbar-brand, .coffee-page .btn {
+    font-family: inherit;
 }
 
-.coffee-home .coffee-menu {
-    padding: 2.5rem 0 1.5rem;
+/* Закреплённая навигация в потоке страницы, без JS. */
+.coffee-page .coffee-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--coffee-bg) !important;
+    border-bottom: 1px solid var(--coffee-border);
+    padding: .55rem 0;
 }
 
-.coffee-home .menu-entry {
-    margin: 0 auto 1.5rem;
+.coffee-page .coffee-nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+
+.coffee-page .coffee-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    margin: 0 0 0 auto;
+}
+
+.coffee-page .coffee-nav .navbar-nav > .nav-item > .nav-link {
+    padding: .5rem 0;
+    color: var(--coffee-text);
+    letter-spacing: .06em;
+}
+
+.coffee-page .coffee-nav .navbar-nav > .nav-item.active > .nav-link,
+.coffee-page .coffee-nav .navbar-nav > .nav-item > .nav-link:hover {
+    color: var(--coffee-accent);
+}
+
+/* Специфичность выше исходного правила высоты 750 px. */
+.coffee-page .owl-carousel.home-slider,
+.coffee-page .owl-carousel.home-slider .slider-item,
+.coffee-page .owl-carousel.home-slider .slider-item .slider-text {
+    height: clamp(180px, 24vw, 320px);
+}
+
+.coffee-page .coffee-menu, .coffee-page .coffee-cart {
+    padding: 2.25rem 0 2rem;
+}
+
+.coffee-page .menu-entry,
+.coffee-page .coffee-cart-item,
+.coffee-page .coffee-summary {
+    background: var(--coffee-card);
+    border: 1px solid var(--coffee-border);
+    border-radius: 10px;
+}
+
+.coffee-page .menu-entry {
+    height: 100%;
     max-width: 260px;
-}
-
-.coffee-home .menu-entry .img {
-    width: 100%;
-    max-width: 250px;
-    height: 100px;
     margin: 0 auto;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
 }
 
-.coffee-home .menu-entry .text h3,
-.coffee-home .menu-entry .price {
-    margin-bottom: .75rem;
+.coffee-page .coffee-photo {
+    display: block;
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
 }
 
-.coffee-home .ftco-footer {
-    padding: 3rem 0 1rem;
+.coffee-page .menu-entry .text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-.coffee-home .ftco-footer .ftco-footer-widget h2 {
+.coffee-page .menu-entry .text h3,
+.coffee-page .coffee-cart-name h3 {
+    color: var(--coffee-text);
+    font-size: 17px;
+    margin: 0 0 .5rem;
+}
+
+.coffee-page .menu-entry .price {
+    margin: auto 0 .75rem;
+}
+
+.coffee-page .menu-entry .price span,
+.coffee-page .coffee-line-total,
+.coffee-page .coffee-summary-total strong:last-child {
+    color: var(--coffee-accent);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.coffee-page .btn.coffee-button {
+    background: var(--coffee-accent);
+    color: var(--coffee-bg);
+    border: 1px solid var(--coffee-accent);
+    border-radius: 6px;
+    padding: .55rem .75rem;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+.coffee-page .btn.coffee-button-outline {
+    color: var(--coffee-accent);
+    background: transparent;
+}
+
+.coffee-page .btn.coffee-button:hover:not(:disabled) {
+    background: #dfb980;
+    color: var(--coffee-bg);
+    border-color: #dfb980;
+}
+
+.coffee-page .btn.coffee-button:focus-visible,
+.coffee-page a:focus-visible {
+    outline: 2px solid var(--coffee-accent);
+    outline-offset: 3px;
+}
+
+.coffee-page .btn.coffee-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Корзина: компактные строки товаров и отдельная стоимость заказа. */
+.coffee-page .coffee-section-title {
+    font-size: 21px;
+    color: var(--coffee-text);
+    margin: 0 0 1rem;
+}
+
+.coffee-page .coffee-cart-items {
+    display: grid;
+    gap: .75rem;
+}
+
+.coffee-page .coffee-cart-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem;
+}
+
+.coffee-page .coffee-cart-photo {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.coffee-page .coffee-cart-name {
+    flex: 1 1 115px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.coffee-page .coffee-cart-name span {
+    color: var(--coffee-muted);
+    font-size: 14px;
+}
+
+.coffee-page .coffee-quantity {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.coffee-page .coffee-quantity span {
+    min-width: 1.5em;
+    text-align: center;
+}
+
+.coffee-page .coffee-quantity .btn,
+.coffee-page .coffee-remove {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+}
+
+.coffee-page .coffee-line-total {
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.coffee-page .coffee-summary {
+    padding: 1.25rem;
+}
+
+.coffee-page .coffee-summary p:not(.coffee-order-message) {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    color: var(--coffee-text);
+    margin: 0 0 .75rem;
+}
+
+.coffee-page .coffee-summary-total {
+    border-top: 1px solid var(--coffee-border);
+    padding-top: 1rem;
+}
+
+.coffee-page .coffee-checkout {
+    width: 100%;
+}
+
+.coffee-page .coffee-order-message,
+.coffee-page .coffee-empty {
+    margin: .85rem 0 0;
+    color: var(--coffee-muted);
+    overflow-wrap: anywhere;
+}
+
+.coffee-page .coffee-empty {
+    text-align: center;
+    padding: 1.25rem;
+}
+
+.coffee-page .coffee-empty a {
+    color: var(--coffee-accent);
+}
+
+/* Сохраняем исходное содержание подвала, уменьшаем его отступы. */
+.coffee-page .ftco-footer {
+    padding: 2.5rem 0 1rem;
+    color: var(--coffee-muted);
+}
+
+.coffee-page .ftco-footer .ftco-footer-widget h2 {
     margin-bottom: 1.25rem;
+    color: var(--coffee-text);
 }
