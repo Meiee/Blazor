@@ -1,0 +1,10 @@
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.csproj.AssemblyReference.cache
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.AssemblyInfoInputs.cache
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.AssemblyInfo.cs
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.csproj.CoreCompileInputs.cache
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.RazorAssemblyInfo.cache
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.RazorAssemblyInfo.cs
+C:\Users\Me\Desktop\work\учеба\3_curs — копия\SiteBlaz\obj\Debug\net8.0\SiteBlaz.sourcelink.json

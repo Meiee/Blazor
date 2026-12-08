@@ -1,0 +1,236 @@
+﻿@page "/cart"
+
+@using Microsoft.EntityFrameworkCore
+
+
+<PageTitle>Cart</PageTitle>
+
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="/">Coffee<small>Здесь</small></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Меню
+            </button>
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active"><a href="/" class="nav-link">Домой</a></li>
+                    <li class="nav-item cart"><a href="cart" class="nav-link">Корзина</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+
+    <section class="home-slider owl-carousel">
+
+        <div class="slider-item" style="background-image: url(images/bg_3.jpg);">
+            <div class="container">
+                <div class="row slider-text justify-content-center align-items-center">
+
+                    <div class="col-md-7 col-sm-12 text-center">
+                        <h1 class="mb-3 mt-5 bread">Корзина</h1>
+                        <p class="breadcrumbs"><span class="mr-2"><a href="/">Главная</a></span> <span>Корзина</span></p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ftco-section ftco-cart">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="cart-list">
+                        <table class="table">
+                            <thead class="thead-primary">
+                                <tr class="text-center">
+                                    <th>&nbsp;</th>
+                                    <th>&nbsp;</th>
+                                    <th>Продукт</th>
+                                    <th>Цена</th>
+                                    <th>Количетсво</th>
+                                    <th>Итого</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td class="product-remove"><a href="#"><span class="icon-close"></span></a></td>
+
+                                    <td class="image-prod"><div class="img" style="background-image:url(images/menu-2.jpg);"></div></td>
+                                  
+                                    @if (CartItems != null && CartItems.Count > 0)
+                                    {
+                                        @if (Coffees != null)
+                                        {
+                                            @foreach (var coffee in Coffees)
+                                            {
+                                                <tr class="text-center">
+                                                    <td class="product-remove"><a href="#"><span class="icon-close"></span></a></td>
+                                                    <td class="image-prod"><div class="img" style="background-image:url(images/menu-2.jpg);"></div></td>
+                                                    <td>
+                                                        <div>
+                                                            <span>@coffee.Name</span>
+                                                            <button @onclick="() => AddToCart(coffee)">Добавить в корзину</button>
+                                                        </div>
+                                                    </td>
+                                                    <td>@coffee.Price</td>
+                                                  
+                                                </tr>
+                                            }
+                                        }
+                                    }     
+                                </tr><!-- END TR-->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row justify-content-end">
+                <div class="col col-lg-3 col-md-6 mt-5 cart-wrap">
+                    <div class="cart-total mb-3">
+                        <h3>Cart Totals</h3>
+                        <p class="d-flex">
+                            <span>Итого</span>
+                            <span>0р</span>
+                        </p>
+                        <p class="d-flex">
+                            <span>Доставка</span>
+                            <span>0р</span>
+                        </p>
+                        <p class="d-flex">
+                            <span>Скидка</span>
+                            <span>0р</span>
+                        </p>
+                        <hr>
+                        <p class="d-flex total-price">
+                            <span>Итоговая цена</span>
+                            <span>100р</span>
+                        </p>
+                    </div>
+                    <p class="text-center"><a href="checkout.html" class="btn btn-primary py-3 px-4">Оформить</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+
+    <footer class="ftco-footer ftco-section img">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-5">
+                    <div class="ftco-footer-widget mb-4">
+                        <h2 class="ftco-heading-2">О нас</h2>
+                        <p>О нас пока ничего не известно. Но мы уверены, что мы хорошая кофейня</p>
+                        <ul class="ftco-footer-social list-unstyled float-md-left float-lft mt-5">
+                            <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+                            <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-5 mb-md-5">
+                    <div class="ftco-footer-widget mb-4">
+                        <h2 class="ftco-heading-2">Наш блог</h2>
+                        <div class="block-21 mb-4 d-flex">
+                            <a class="blog-img mr-4" style="background-image: url(images/image_1.jpg);"></a>
+                            <div class="text">
+                                <h3 class="heading"><a href="#">Здесь должно быть классное описание блога, но мы его еще не придумали;'(</a></h3>
+                                <div class="meta">
+                                    <div><a href="#"><span class="icon-calendar"></span> Sept 15, 2018</a></div>
+                                    <div><a href="#"><span class="icon-person"></span> Admin</a></div>
+                                    <div><a href="#"><span class="icon-chat"></span> 19</a></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="block-21 mb-4 d-flex">
+                            <a class="blog-img mr-4" style="background-image: url(images/image_2.jpg);"></a>
+                            <div class="text">
+                                <h3 class="heading"><a href="#">Здесь должно быть классное описание блога, но мы его еще не придумали;'(</a></h3>
+                                <div class="meta">
+                                    <div><a href="#"><span class="icon-calendar"></span> Sept 15, 2018</a></div>
+                                    <div><a href="#"><span class="icon-person"></span> Admin</a></div>
+                                    <div><a href="#"><span class="icon-chat"></span> 19</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-5">
+                    <div class="ftco-footer-widget mb-4 ml-md-4">
+                        <h2 class="ftco-heading-2">Сервисы</h2>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="py-2 d-block">Готовка</a></li>
+                            <li><a href="#" class="py-2 d-block">Доставка</a></li>
+                            <li><a href="#" class="py-2 d-block">Качественная еда</a></li>
+                            <li><a href="#" class="py-2 d-block">Смешанно?</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-5">
+                    <div class="ftco-footer-widget mb-4">
+                        <h2 class="ftco-heading-2">Остались вопросы?</h2>
+                        <div class="block-23 mb-3">
+                            <ul>
+                                <li><span class="icon icon-map-marker"></span><span class="text">Площадь К.Маркса д.23A, Где-то за углом</span></li>
+                                <li><a href="#"><span class="icon icon-phone"></span><span class="text">+000 000 000 000</span></a></li>
+                                <li><a href="#"><span class="icon icon-envelope"></span><span class="text">info@google.com</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+
+@code{
+ // Класс CartItem, который будет представлять одну запись в корзине покупок
+    public class CartItem
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public int Quantity { get; set; }
+    }
+
+    List<Coffees> Coffees { get; set; }
+    List<CartItem> CartItems { get; set; } = new List<CartItem>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        AppContextCoffe db = new AppContextCoffe("192.168.0.100");
+        db.Coffees.Load();
+        Coffees = db.Coffees.Local.ToList();
+    }
+
+    public void AddToCart(Coffees coffee)
+    {
+       
+            CartItem cartItem = CartItems.FirstOrDefault(item => item.Id == coffee.ID);
+
+            if (cartItem != null)
+            {
+                cartItem.Quantity++;
+            }
+            else
+            {
+                CartItems.Add(new CartItem
+                    {
+                        Id = coffee.ID,
+                        Name = coffee.Name,
+                        Price = coffee.Price,
+                        Quantity = 1
+                    });
+            }
+        StateHasChanged();
+    }
+}
