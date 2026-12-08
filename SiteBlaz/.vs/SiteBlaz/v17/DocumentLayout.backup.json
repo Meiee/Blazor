@@ -1,12 +1,71 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\3_curs \u2014 \u043A\u043E\u043F\u0438\u044F\\SiteBlaz\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3C050-745D-463E-84DA-4D0012354DA9}|SiteBlaz.csproj|c:\\users\\me\\desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\blazor\\siteblaz\\pages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3C050-745D-463E-84DA-4D0012354DA9}|SiteBlaz.csproj|solutionrelative:pages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3C050-745D-463E-84DA-4D0012354DA9}|SiteBlaz.csproj|c:\\users\\me\\desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\blazor\\siteblaz\\classes\\cartstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3C050-745D-463E-84DA-4D0012354DA9}|SiteBlaz.csproj|solutionrelative:classes\\cartstate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3C050-745D-463E-84DA-4D0012354DA9}|SiteBlaz.csproj|c:\\users\\me\\desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\blazor\\siteblaz\\classes\\appcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3C050-745D-463E-84DA-4D0012354DA9}|SiteBlaz.csproj|solutionrelative:classes\\appcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AppContext.cs",
+              "DocumentMoniker": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\Classes\\AppContext.cs",
+              "RelativeDocumentMoniker": "Classes\\AppContext.cs",
+              "ToolTip": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\Classes\\AppContext.cs",
+              "RelativeToolTip": "Classes\\AppContext.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAAACQAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:02:45.576Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CartState.cs",
+              "DocumentMoniker": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\Classes\\CartState.cs",
+              "RelativeDocumentMoniker": "Classes\\CartState.cs",
+              "ToolTip": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\Classes\\CartState.cs",
+              "RelativeToolTip": "Classes\\CartState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T08:56:22.028Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\Pages\\Index.razor",
+              "RelativeDocumentMoniker": "Pages\\Index.razor",
+              "ToolTip": "C:\\Users\\Me\\Desktop\\work\\\u0443\u0447\u0435\u0431\u0430\\test_group_work\\Blazor\\SiteBlaz\\Pages\\Index.razor*",
+              "RelativeToolTip": "Pages\\Index.razor*",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAAAIsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-08T08:51:47.312Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
