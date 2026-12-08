@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SiteBlaz")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e35c60a0611faa5c620b1a76ce0c9b679ceec5b6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+23aafd09870c35cd19a791f0e03b60d2ce18c644")]
 [assembly: System.Reflection.AssemblyProductAttribute("SiteBlaz")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SiteBlaz")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
