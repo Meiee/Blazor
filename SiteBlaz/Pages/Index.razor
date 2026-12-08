@@ -6,12 +6,12 @@
 
 
   
-  <body>
+  <div class="coffee-home">
 
       <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
 
           <div class="container">
-              <a class="navbar-brand" href="index">Coffee<small>Здесь</small></a>
+              <a class="navbar-brand" href="/">Coffee<small>Здесь</small></a>
               <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
                   <span class="oi oi-menu"></span> Меню
               </button>
@@ -41,21 +41,20 @@
           </div>
       </section>
 
-      <section class="ftco-section">
-
-        <div class="row justify-content-center align-items-center">
+      <section class="ftco-section coffee-menu">
+        <div class="container">
+        <div class="row justify-content-center align-items-stretch">
 
             @if (Coffees != null)
             {
                 @foreach (var coffee in Coffees)
                 {
 
-                    <div class="col-md-3">
+                    <div class="col-12 col-sm-6 col-lg-3">
                         <div class="menu-entry">
                             <a href="#" class="img" style="background-image: url(@coffee.Image);"></a>
-                            <div class="text text-center pt-4">
+                            <div class="text text-center pt-3">
                                 <h3><a href="#">@coffee.Name</a></h3>
-                                <p>-</p>
                                 <p class="price"><span>@coffee.Price р</span></p>
                                 <button class="btn btn-primary btn-outline-primary" @onclick="() => Basket.Add(coffee)">Добавить в корзину</button>
                             </div>
@@ -66,11 +65,10 @@
             }
             else
             {
-                <div>что то для отрисовки странички пока грузится БД</div>
+                <div>Загрузка меню…</div>
             }
         </div>
-
-
+        </div>
     </section>
 
 
@@ -147,7 +145,7 @@
 
 
        
-  </body>
+  </div>
 
 
 @code {

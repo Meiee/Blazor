@@ -63,3 +63,53 @@ a, .btn-link {
     .blazor-error-boundary::after {
         content: "An error has occurred."
     }
+
+
+/* Главная страница кофейни: компактное меню без лишних отступов. */
+article.content:has(> .coffee-home) {
+    padding: 0 !important;
+}
+
+.coffee-home {
+    position: relative;
+    width: 100%;
+}
+
+/* Уменьшаем высоту баннера, сохраняя исходный фон. */
+.coffee-home .home-slider,
+.coffee-home .home-slider .slider-item,
+.coffee-home .home-slider .slider-text {
+    height: clamp(280px, 38vw, 420px);
+}
+
+.coffee-home .coffee-menu {
+    padding: 2.5rem 0 1.5rem;
+}
+
+.coffee-home .menu-entry {
+    margin: 0 auto 1.5rem;
+    max-width: 260px;
+}
+
+.coffee-home .menu-entry .img {
+    width: 100%;
+    max-width: 250px;
+    height: 100px;
+    margin: 0 auto;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.coffee-home .menu-entry .text h3,
+.coffee-home .menu-entry .price {
+    margin-bottom: .75rem;
+}
+
+.coffee-home .ftco-footer {
+    padding: 3rem 0 1rem;
+}
+
+.coffee-home .ftco-footer .ftco-footer-widget h2 {
+    margin-bottom: 1.25rem;
+}
