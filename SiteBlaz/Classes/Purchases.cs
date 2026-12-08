@@ -13,11 +13,11 @@ namespace SiteBlaz
         public int ID { get; set; }
         
         public DateTime DateBuy { get; set; }
-        public int UserId { get; set; }
+        public int? UserId { get; set; }
         public string Status { get; set; }
-        public byte[] QR { get; set; }
+        public byte[]? QR { get; set; }
        
-        public virtual Users User { get; set; }
+        public virtual Users? User { get; set; }
         public virtual ICollection<PurContents> PurContents { get; set; }
 
         public Purchases() { }
@@ -26,7 +26,7 @@ namespace SiteBlaz
             this.DateBuy = DateBuy;
             this.UserId = UserId;
             this.Status = Status;
-            this.QR = QR;
+            
         }
 
         

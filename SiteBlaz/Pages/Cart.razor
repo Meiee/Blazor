@@ -1,6 +1,8 @@
 ﻿@page "/cart"
 
 @using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppContextCoffe> DbFactory
+@inject CartState Basket
 
 
 <PageTitle>Cart</PageTitle>
@@ -51,38 +53,30 @@
                                     <th>&nbsp;</th>
                                     <th>Продукт</th>
                                     <th>Цена</th>
-                                    <th>Количетсво</th>
+                                    <th>Количество</th>
                                     <th>Итого</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="text-center">
-                                    <td class="product-remove"><a href="#"><span class="icon-close"></span></a></td>
-
-                                    <td class="image-prod"><div class="img" style="background-image:url(images/menu-2.jpg);"></div></td>
-                                  
-                                    @if (CartItems != null && CartItems.Count > 0)
-                                    {
-                                        @if (Coffees != null)
-                                        {
-                                            @foreach (var coffee in Coffees)
-                                            {
-                                                <tr class="text-center">
-                                                    <td class="product-remove"><a href="#"><span class="icon-close"></span></a></td>
-                                                    <td class="image-prod"><div class="img" style="background-image:url(images/menu-2.jpg);"></div></td>
-                                                    <td>
-                                                        <div>
-                                                            <span>@coffee.Name</span>
-                                                            <button @onclick="() => AddToCart(coffee)">Добавить в корзину</button>
-                                                        </div>
-                                                    </td>
-                                                    <td>@coffee.Price</td>
-                                                  
-                                                </tr>
-                                            }
-                                        }
-                                    }     
-                                </tr><!-- END TR-->
+                                @if (Basket.Items.Count == 0)
+                                {
+                                    <tr><td colspan="6" class="text-center">Корзина пуста. <a href="/">Перейти в меню</a></td></tr>
+                                }
+                                @foreach (var item in Basket.Items)
+                                {
+                                    <tr class="text-center">
+                                        <td class="product-remove"><button type="button" class="btn btn-outline-primary" disabled="@saving" @onclick="() => Basket.Remove(item.Id)">×</button></td>
+                                        <td class="image-prod"><div class="img" style="background-image:url('@item.Image');"></div></td>
+                                        <td class="product-name">@item.Name</td>
+                                        <td class="price">@item.Price.ToString("0.00") р</td>
+                                        <td class="quantity">
+                                            <button type="button" class="btn btn-outline-primary" disabled="@saving" @onclick="() => Basket.Decrease(item.Id)">−</button>
+                                            @item.Quantity
+                                            <button type="button" class="btn btn-outline-primary" disabled="@saving" @onclick="() => Basket.Increase(item.Id)">+</button>
+                                        </td>
+                                        <td class="total">@((item.Price * item.Quantity).ToString("0.00")) р</td>
+                                    </tr>
+                                }
                             </tbody>
                         </table>
                     </div>
@@ -93,10 +87,10 @@
             <div class="row justify-content-end">
                 <div class="col col-lg-3 col-md-6 mt-5 cart-wrap">
                     <div class="cart-total mb-3">
-                        <h3>Cart Totals</h3>
+                        <h3>Стоимость заказа</h3>
                         <p class="d-flex">
                             <span>Итого</span>
-                            <span>0р</span>
+                            <span>@Basket.Total.ToString("0.00") р</span>
                         </p>
                         <p class="d-flex">
                             <span>Доставка</span>
@@ -109,10 +103,14 @@
                         <hr>
                         <p class="d-flex total-price">
                             <span>Итоговая цена</span>
-                            <span>100р</span>
+                            <span>@Basket.Total.ToString("0.00") р</span>
                         </p>
                     </div>
-                    <p class="text-center"><a href="checkout.html" class="btn btn-primary py-3 px-4">Оформить</a></p>
+                    <p class="text-center"><button type="button" class="btn btn-primary py-3 px-4" disabled="@(saving || Basket.Items.Count == 0)" @onclick="CheckoutAsync">Оформить</button></p>
+                    @if (message is not null)
+                    {
+                        <p role="status" class="text-center">@message</p>
+                    }
                 </div>
             </div>
         </div>
@@ -192,45 +190,60 @@
 
 </body>
 
-@code{
- // Класс CartItem, который будет представлять одну запись в корзине покупок
-    public class CartItem
+@code {
+    private bool saving;
+    private string? message;
+    private async Task CheckoutAsync()
     {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public decimal Price { get; set; }
-        public int Quantity { get; set; }
-    }
-
-    List<Coffees> Coffees { get; set; }
-    List<CartItem> CartItems { get; set; } = new List<CartItem>();
-
-    protected override async Task OnInitializedAsync()
-    {
-        AppContextCoffe db = new AppContextCoffe("192.168.0.100");
-        db.Coffees.Load();
-        Coffees = db.Coffees.Local.ToList();
-    }
-
-    public void AddToCart(Coffees coffee)
-    {
-       
-            CartItem cartItem = CartItems.FirstOrDefault(item => item.Id == coffee.ID);
-
-            if (cartItem != null)
+        if (saving || Basket.Items.Count == 0) return;
+        saving = true;
+        message = null;
+        try
+        {
+            var items = Basket.Items.Select(x => (x.Id, x.Price, x.Quantity)).ToArray();
+            var ids = items.Select(x => x.Id).ToArray();
+            await using var db = await DbFactory.CreateDbContextAsync();
+            var coffees = await db.Coffees.AsNoTracking()
+                .Where(x => ids.Contains(x.ID)).ToDictionaryAsync(x => x.ID);
+            if (items.Any(x => !coffees.TryGetValue(x.Id, out var coffee) || coffee.Price != x.Price))
             {
-                cartItem.Quantity++;
+                message = "Меню изменилось. Удалите устаревшие позиции и добавьте их заново.";
+                return;
             }
-            else
+            var order = new Purchases
             {
-                CartItems.Add(new CartItem
+                DateBuy = DateTime.UtcNow,
+                UserId = null,
+                Status = "Новый",
+                PurContents = new List<PurContents>()
+            };
+            foreach (var item in items)
+            {
+                for (var i = 0; i < item.Quantity; i++)
+                {
+                    order.PurContents.Add(new PurContents
                     {
-                        Id = coffee.ID,
-                        Name = coffee.Name,
-                        Price = coffee.Price,
-                        Quantity = 1
+                        CoffeeId = item.Id,
+                        Price = coffees[item.Id].Price
                     });
+                }
             }
-        StateHasChanged();
+            db.Purchase.Add(order);
+            await db.SaveChangesAsync();
+            Basket.Clear();
+            message = $"Заказ №{order.ID} сохранён.";
+        }
+        catch (DbUpdateException)
+        {
+            message = "Не удалось сохранить заказ. Корзина не очищена.";
+        }
+        catch (System.Data.Common.DbException)
+        {
+            message = "База данных недоступна. Корзина не очищена.";
+        }
+        finally
+        {
+            saving = false;
+        }
     }
 }

@@ -1,5 +1,7 @@
 ﻿@page "/"
-@using Microsoft.EntityFrameworkCore;
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppContextCoffe> DbFactory
+@inject CartState Basket
 @*@using SiteBlaz.Classes*@
 
 
@@ -16,7 +18,7 @@
               <div class="collapse navbar-collapse" id="ftco-nav">
                   <ul class="navbar-nav ml-auto">
                       <li class="nav-item active"><a href="/" class="nav-link">Меню</a></li>
-                    <li class="nav-item cart"><a href="cart" class="nav-link">Корзина</a></li>
+                    <li class="nav-item cart"><a href="cart" class="nav-link">Корзина (@Basket.TotalQuantity)</a></li>
                   </ul>
               </div>
           </div>
@@ -55,7 +57,7 @@
                                 <h3><a href="#">@coffee.Name</a></h3>
                                 <p>-</p>
                                 <p class="price"><span>@coffee.Price р</span></p>
-                                <button @onclick="() => AddToCart(coffee)">Добавить в корзину</button>
+                                <button class="btn btn-primary btn-outline-primary" @onclick="() => Basket.Add(coffee)">Добавить в корзину</button>
                             </div>
                         </div>
                     </div>
@@ -148,57 +150,12 @@
   </body>
 
 
-@code
-{
-
-
-    List<Coffees> Coffees { get; set; }
-    List<Purchases> PurList { get; set; }
-    int i { get; set; }
-    List<CartItem> CartItems { get; set; } = new List<CartItem>();
+@code {
+    private List<Coffees>? Coffees { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        AppContextCoffe db = new AppContextCoffe("192.168.0.100");
-        db.Coffees.Load();
-        db.Purchase.Load();
-        Coffees = db.Coffees.Local.ToList();
-        PurList = db.Purchase.Local.ToList();
-        i = 0;
-    }
-
-    public void AddToCart(Coffees coffee)
-    {
-        CartItem cartItem = CartItems.FirstOrDefault(item => item.Id == coffee.ID);
-
-        if (cartItem != null)
-        {
-            cartItem.Quantity++;
-        }
-        else
-        {
-            CartItems.Add(new CartItem
-                {
-                    Id = coffee.ID,
-                    Name = coffee.Name,
-                    Price = coffee.Price,
-                    Quantity = 1
-                });
-        }
-    }
-
-    public class CartItem
-    {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public decimal Price { get; set; }
-
-        public int Quantity { get; set; }
-
-        //будет хранить все записи в корзине покупок
-
-        List<CartItem> cartItems = new();
-
-
+        await using var db = await DbFactory.CreateDbContextAsync();
+        Coffees = await db.Coffees.AsNoTracking().OrderBy(x => x.ID).ToListAsync();
     }
 }
